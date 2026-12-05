@@ -1,0 +1,25 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: hello-three
+  description: A service on the Talos lab
+  annotations:
+    github.com/project-slug: AMineer/hello-three
+    backstage.io/source-location: url:https://github.com/AMineer/hello-three/tree/main/
+    # Shows pods and deployments on the Kubernetes tab
+    backstage.io/kubernetes-label-selector: 'app.kubernetes.io/name=hello-three'
+    # Name of the Argo CD Application (same as the service name)
+    argocd/app-name: hello-three
+    # For the Backstage Grafana plugin (finds dashboards by tag)
+    grafana/dashboard-selector: "tags @> 'hello-three'"
+  links:
+    - url: https://hello-three.lab.internal
+      title: Service
+    - url: https://grafana.lab.internal/d/svc-hello-three
+      title: Grafana dashboard
+spec:
+  type: service
+  lifecycle: experimental
+  owner: group:default/platform-team
+  system: talos-lab
+  dependsOn: [resource:talos-cluster]
