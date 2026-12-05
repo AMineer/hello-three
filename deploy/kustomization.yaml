@@ -18,4 +18,4 @@ configMapGenerator:
 # CI rewrites newTag on every build
 images:
   - name: ghcr.io/amineer/hello-three
-    newTag: latest
+    newTag: b2ae3f7
